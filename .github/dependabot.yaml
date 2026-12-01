@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /graphemes-api
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /graphemes-set
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /validator/backend
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /validator/frontend
+    schedule:
+      interval: weekly
