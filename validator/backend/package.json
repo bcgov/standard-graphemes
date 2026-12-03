@@ -15,7 +15,7 @@
     "@hono/swagger-ui": "0.6.2",
     "@hono/zod-openapi": "1.6.3",
     "any-ascii": "0.3.3",
-    "hono": "4.13.14",
+    "hono": "4.13.23",
     "js-levenshtein-esm": "2.0.0",
     "tesseract.js": "7.0.0",
     "zod": "4.6.7"
