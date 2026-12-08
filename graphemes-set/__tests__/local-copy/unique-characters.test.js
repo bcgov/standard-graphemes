@@ -5,6 +5,7 @@ import { parse } from "csv-parse/sync";
 import test from "node:test";
 
 import { fetchCharacters } from "../../utils/fetchCharacters.js";
+import { fetchCsv } from "../../utils/fetchCsv.js";
 import { getLocalSourceConfig } from "../../utils/getLocalSourceConfig.js";
 import { getMissingCharacters } from "../../utils/getMissingCharacters.js";
 import { getSubdirectories } from "../../utils/getSubdirectories.js";
@@ -21,7 +22,7 @@ async function assertExists(filePath, message) {
   }
 }
 
-test("local-copy unique-character output covers every input alphabet character", async () => {
+test("local-copy unique-character output covers alphabet characters and variants", async () => {
   const sourceConfig = getLocalSourceConfig();
 
   await assertExists(
@@ -56,6 +57,24 @@ test("local-copy unique-character output covers every input alphabet character",
       sourceFile: `${sourceConfig.repo.basePath}/${subdir}/alphabet_ordering.csv`,
       characters: await fetchCharacters(subdir, sourceConfig),
     });
+    const variantsCsv = await fetchCsv(
+      subdir,
+      "character_variants.csv",
+      sourceConfig,
+    );
+    if (variantsCsv) {
+      const records = parse(variantsCsv, {
+        columns: true,
+        skip_empty_lines: true,
+        trim: true,
+      });
+      sourceFiles.push({
+        sourceFile: `${sourceConfig.repo.basePath}/${subdir}/character_variants.csv`,
+        characters: records.flatMap((row) =>
+          [row["Base Character"], row.Variant].filter(Boolean),
+        ),
+      });
+    }
   }
 
   const missingCharacters = getMissingCharacters(sourceFiles, uniqueCharacters);
