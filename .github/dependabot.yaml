@@ -1,0 +1,46 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /graphemes-api
+    schedule:
+      interval: weekly
+    groups:
+      all-dependencies:
+        applies-to: version-updates
+        patterns: ["*"]
+      security-dependencies:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /graphemes-set
+    schedule:
+      interval: weekly
+    groups:
+      all-dependencies:
+        applies-to: version-updates
+        patterns: ["*"]
+      security-dependencies:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /validator/backend
+    schedule:
+      interval: weekly
+    groups:
+      all-dependencies:
+        applies-to: version-updates
+        patterns: ["*"]
+      security-dependencies:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /validator/frontend
+    schedule:
+      interval: weekly
+    groups:
+      all-dependencies:
+        applies-to: version-updates
+        patterns: ["*"]
+      security-dependencies:
+        applies-to: security-updates
+        patterns: ["*"]

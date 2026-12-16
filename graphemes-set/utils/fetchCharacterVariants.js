@@ -29,10 +29,10 @@ export async function fetchCharacterVariants(subdir, sourceConfig) {
   records.forEach((row) => {
     const baseCharacter = row["Base Character"];
     const variant = row.Variant;
-    if (!baseCharacter || !variant) return;
+    if (!baseCharacter) return;
 
     const variants = variantsByCharacter.get(baseCharacter) ?? [];
-    if (!variants.includes(variant)) variants.push(variant);
+    if (variant && !variants.includes(variant)) variants.push(variant);
     variantsByCharacter.set(baseCharacter, variants);
   });
 
