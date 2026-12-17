@@ -321,7 +321,8 @@ const postTextComparison = createRoute({
 });
 
 api.openapi(postTextComparison, async (c) => {
-  const { value1, value2, threshold } = await c.req.json();
+  const { value1, value2, threshold } =
+    await c.req.json<z.infer<typeof textComparisonData>>();
 
   if (!value1 || !value2 || !threshold)
     return c.json({ error: "Unable to compare text" }, 500);
