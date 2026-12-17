@@ -26,6 +26,9 @@ updates:
     directory: /validator/backend
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: typescript
+        versions: [">= 7.0.0"]
     groups:
       all-dependencies:
         applies-to: version-updates
@@ -37,6 +40,9 @@ updates:
     directory: /validator/frontend
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: typescript
+        versions: [">= 7.0.0"]
     groups:
       all-dependencies:
         applies-to: version-updates
