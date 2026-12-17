@@ -23,12 +23,13 @@ The scripts in this directory format the FirstVoices data from the [First-People
 - `npm run start:unique:local-copy` to run the unique-character format against the local copy, writing `output/local-copy/unique-characters-output.csv`
 
 The full and compact commands also generate `confusables-output.csv` in the matching source output folder. Unique-character commands do not generate confusables output.
+The full and unique formats include characters from `alphabet_ordering.csv` and both the base characters and variants in `character_variants.csv`. The compact format retains alphabet ordering and lists variants alongside their base characters.
 The remaining column descriptions below apply to each source-specific output folder.
 
 ## Tests
 
 - `npm test` or `npm run test:local` runs the local fixture and utility tests without network access.
-- `npm run test:local-copy` checks that every character in each `input/orthography-resources/*/alphabet_ordering.csv` is present in `output/local-copy/unique-characters-output.csv`. It fails with a clear message if the input data or output file is missing; run `npm run start:unique:local-copy` first to generate the output.
+- `npm run test:local-copy` checks that every character in each `alphabet_ordering.csv` and `character_variants.csv` is present in `output/local-copy/unique-characters-output.csv`. It fails with a clear message if the input data or output file is missing; run `npm run start:unique:local-copy` first to generate the output.
 - `npm run test:live-github` runs the live GitHub coverage test against the current `output/live-github/unique-characters-output.csv`. It requires a network connection; set `GITHUB_TOKEN` in `.env` to reduce the chance of rate limiting.
 
 ## Output CSVs columns

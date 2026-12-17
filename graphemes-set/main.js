@@ -84,11 +84,23 @@ async function main() {
 
   for (const { subdir, languageName } of languageDirectories) {
     const characters = await fetchCharacters(subdir, sourceConfig);
+    const variantsByCharacter = await fetchCharacterVariants(
+      subdir,
+      sourceConfig,
+    );
     const confusableCharacters = isUnique
       ? []
       : await fetchConfusableCharacters(subdir, sourceConfig);
 
-    characters.forEach((char) => {
+    const canonicalCharacters = isCompact
+      ? characters
+      : [
+          ...characters,
+          ...variantsByCharacter.keys(),
+          ...Array.from(variantsByCharacter.values()).flat(),
+        ];
+
+    canonicalCharacters.forEach((char) => {
       /**
        * @type {string} Normalized form D (NFD) of the character.
        */
@@ -144,10 +156,6 @@ async function main() {
     });
 
     if (isCompact) {
-      const variantsByCharacter = await fetchCharacterVariants(
-        subdir,
-        sourceConfig,
-      );
       const rows = getCompactAlphabetRows(
         languageName,
         characters,
